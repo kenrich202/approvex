@@ -1,0 +1,26 @@
+# Maven build output
+target/
+*.class
+
+# Log files
+*.log
+logs/
+
+# IDE configurations and settings
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+
+# Local/private properties
+*.properties
+!src/main/resources/application.properties
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

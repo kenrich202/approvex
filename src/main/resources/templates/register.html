@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApproveX - Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], },
+                    colors: {
+                        primary: '#4F46E5',
+                        brandGreen: '#10B981',
+                        brandBlue: '#2563EB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans antialiased">
+    <div class="min-h-screen flex flex-row-reverse">
+        <!-- Right Side: Branding / Logo (Reversed for Register page to add visual flair) -->
+        <div class="hidden lg:flex lg:w-1/2 bg-white flex-col justify-center items-center p-12 border-l border-gray-100">
+            <div class="max-w-md text-center">
+                <div class="flex items-center justify-center space-x-3 mb-6">
+                    <div class="bg-gradient-to-tr from-primary to-indigo-400 text-white rounded-xl p-2 shadow-lg shadow-indigo-200">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <span class="text-4xl font-extrabold tracking-tight text-gray-900">Approve<span class="text-primary">X</span></span>
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-4">Join ApproveX Today</h2>
+                <p class="text-gray-500 text-lg leading-relaxed mb-8">
+                    Create an account to start managing, tracking, and completing institutional approvals efficiently.
+                </p>
+                <div class="grid grid-cols-2 gap-4 text-left p-6 bg-gray-50 rounded-2xl border border-gray-100 shadow-inner">
+                    <div class="flex items-start space-x-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-primary mt-1">
+                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900">Multi-Role</p>
+                            <p class="text-xs text-gray-500">Student & Admin access</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-brandBlue mt-1">
+                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900">100% Safe</p>
+                            <p class="text-xs text-gray-500">Encrypted data</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Left Side: Registration Form -->
+        <div class="flex-1 flex flex-col justify-center items-center p-8 sm:p-12 bg-white lg:bg-transparent">
+            <div class="w-full max-w-md lg:bg-white lg:p-10 lg:rounded-3xl lg:shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:border lg:border-white/20 backdrop-blur-lg">
+                
+                <!-- Mobile Logo -->
+                <div class="lg:hidden text-center mb-8">
+                    <div class="flex items-center justify-center space-x-3 mb-4">
+                        <div class="bg-gradient-to-tr from-primary to-indigo-400 text-white rounded-xl p-2 shadow-sm">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <span class="text-3xl font-extrabold tracking-tight text-gray-900">Approve<span class="text-primary">X</span></span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Create Account</h2>
+                </div>
+
+                <div class="hidden lg:block text-center mb-8">
+                    <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Create Account</h2>
+                    <p class="text-sm text-gray-500 mt-2">Fill in the details carefully below.</p>
+                </div>
+
+                <!-- Error Message -->
+                <div th:if="${error}" class="mb-5 p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-700 text-sm flex items-start space-x-2.5">
+                    <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    <span th:text="${error}">Error message goes here.</span>
+                </div>
+
+                <form th:action="@{/register}" th:object="${user}" method="post" class="space-y-5">
+                    
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1.5">Full Name</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            </div>
+                            <input type="text" id="fullName" th:field="*{fullName}" placeholder="e.g. John Doe" required 
+                                class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 ease-in-out outline-none text-gray-800 placeholder-gray-400" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="username" class="block text-sm font-medium text-gray-700 mb-1.5">Username</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <input type="text" id="username" th:field="*{username}" placeholder="Choose a username" required 
+                                class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 ease-in-out outline-none text-gray-800 placeholder-gray-400" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                            </div>
+                            <input type="password" id="password" th:field="*{password}" placeholder="Create a strong password" required 
+                                class="w-full pl-11 pr-12 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 ease-in-out outline-none text-gray-800 placeholder-gray-400" />
+                            <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none">
+                                <svg id="eyeOpenIcon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                <svg id="eyeClosedIcon" class="h-5 w-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"></path></svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Password Strength Indicator -->
+                        <div class="mt-2 space-y-1 bg-gray-50/50 p-2.5 rounded-xl border border-gray-100/50">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-500 font-medium">Strength:</span>
+                                <span id="strengthLabel" class="text-xs font-extrabold text-gray-400">Empty</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-gray-200 rounded-full overflow-hidden">
+                                <div id="strengthBar" class="h-full bg-gray-300 w-0 transition-all duration-300"></div>
+                            </div>
+                            <p class="text-[10px] text-gray-400 leading-normal" id="strengthTip">Enter a password to evaluate strength.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="role" class="block text-sm font-medium text-gray-700 mb-1.5">Select Role</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <select id="role" th:field="*{role}" required 
+                                class="w-full pl-11 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 ease-in-out outline-none text-gray-800 appearance-none">
+                                <option value="STUDENT">Student</option>
+                                <option value="FACULTY">Faculty</option>
+                                <option value="HOD">HOD</option>
+                                <option value="ADMIN">Admin</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="department" class="block text-sm font-medium text-gray-700 mb-1.5">Select Department</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                            </div>
+                            <select id="department" th:field="*{department}" required 
+                                class="w-full pl-11 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 ease-in-out outline-none text-gray-800 appearance-none">
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                                <option value="Electrical Engineering">Electrical Engineering</option>
+                                <option value="Information Technology">Information Technology</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" 
+                        class="w-full bg-gray-900 hover:bg-black text-white font-semibold py-3.5 px-4 rounded-xl shadow-lg shadow-gray-900/20 transition-all duration-200 ease-in-out transform hover:-translate-y-0.5 mt-2">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center text-sm text-gray-500">
+                    Already have an account? 
+                    <a th:href="@{/login}" class="font-semibold text-primary hover:text-indigo-700 transition hover:underline">Log in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const togglePasswordBtn = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            const eyeOpen = document.getElementById('eyeOpenIcon');
+            const eyeClosed = document.getElementById('eyeClosedIcon');
+            
+            if (togglePasswordBtn && passwordInput) {
+                togglePasswordBtn.addEventListener('click', () => {
+                    const isPassword = passwordInput.getAttribute('type') === 'password';
+                    passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+                    eyeOpen.classList.toggle('hidden', !isPassword);
+                    eyeClosed.classList.toggle('hidden', isPassword);
+                });
+            }
+
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthLabel = document.getElementById('strengthLabel');
+            const strengthTip = document.getElementById('strengthTip');
+
+            if (passwordInput && strengthBar && strengthLabel) {
+                passwordInput.addEventListener('input', () => {
+                    const val = passwordInput.value;
+                    let score = 0;
+                    let tips = [];
+
+                    if (val.length >= 8) {
+                        score += 1;
+                    } else if (val.length > 0) {
+                        tips.push("8+ characters");
+                    }
+
+                    if (/[A-Z]/.test(val)) {
+                        score += 1;
+                    } else if (val.length > 0) {
+                        tips.push("uppercase letter");
+                    }
+
+                    if (/[a-z]/.test(val)) {
+                        score += 1;
+                    }
+
+                    if (/[0-9]/.test(val)) {
+                        score += 1;
+                    } else if (val.length > 0) {
+                        tips.push("number");
+                    }
+
+                    if (/[^A-Za-z0-9]/.test(val)) {
+                        score += 1;
+                    } else if (val.length > 0) {
+                        tips.push("special character");
+                    }
+
+                    if (val.length === 0) {
+                        score = 0;
+                    }
+
+                    // Map score to visual styling
+                    if (score === 0) {
+                        strengthBar.className = "h-full bg-gray-300 transition-all duration-300";
+                        strengthBar.style.width = "0%";
+                        strengthLabel.textContent = "Empty";
+                        strengthLabel.className = "text-xs font-extrabold text-gray-400";
+                        strengthTip.textContent = "Enter a password to evaluate strength.";
+                    } else if (score <= 2) {
+                        strengthBar.className = "h-full bg-rose-500 transition-all duration-300";
+                        strengthBar.style.width = "25%";
+                        strengthLabel.textContent = "Weak";
+                        strengthLabel.className = "text-xs font-extrabold text-rose-500";
+                        strengthTip.textContent = "Needs: " + tips.join(", ");
+                    } else if (score <= 4) {
+                        strengthBar.className = "h-full bg-amber-500 transition-all duration-300";
+                        strengthBar.style.width = "60%";
+                        strengthLabel.textContent = "Medium";
+                        strengthLabel.className = "text-xs font-extrabold text-amber-500";
+                        strengthTip.textContent = tips.length > 0 ? "Add: " + tips.join(", ") : "Good. Add more variety to make it strong.";
+                    } else {
+                        strengthBar.className = "h-full bg-emerald-500 transition-all duration-300";
+                        strengthBar.style.width = "100%";
+                        strengthLabel.textContent = "Strong";
+                        strengthLabel.className = "text-xs font-extrabold text-emerald-500";
+                        strengthTip.textContent = "Strong password! Ready to submit.";
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
